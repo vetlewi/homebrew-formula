@@ -18,23 +18,25 @@ class Talys < Formula
   end
 
   # The structure database is downloaded after install so it is not baked into the bottle.
+  # Mirrored from https://nds.iaea.org/talys/misc/structure.tar (same file and checksum),
+  # which is behind a bot challenge that blocks scripted downloads.
   post_install_steps do
     unless_path_exists "structure", base: :pkgshare do
       run "/bin/sh", network_access: true, writable_paths: ["structure"], writable_base: :pkgshare,
                      args: ["-c", <<~SH, "sh", "{{pkgshare}}"]
                        set -eu
-                       url="https://nds.iaea.org/talys/misc/structure.tar"
+                       url="https://github.com/vetlewi/Homebrew-formula/releases/download/v1.0/talysDB2.22.tar.gz"
                        sha256="ad2f9b356c391bd615c19d493cc241b47a6c51d0bf77e283cb59661f4ee78568"
                        tmp="$(mktemp -d)"
                        trap 'rm -rf "$tmp"' EXIT
-                       curl -fL --retry 3 -o "$tmp/db.tar" "$url"
+                       curl -fL --retry 3 -o "$tmp/db.tar.gz" "$url"
                        if command -v sha256sum >/dev/null 2>&1; then
-                         actual="$(sha256sum "$tmp/db.tar")"
+                         actual="$(sha256sum "$tmp/db.tar.gz")"
                        else
-                         actual="$(shasum -a 256 "$tmp/db.tar")"
+                         actual="$(shasum -a 256 "$tmp/db.tar.gz")"
                        fi
                        [ "${actual%% *}" = "$sha256" ] || { echo "sha256 mismatch for $url" >&2; exit 1; }
-                       tar -xf "$tmp/db.tar" -C "$tmp"
+                       tar -xf "$tmp/db.tar.gz" -C "$tmp"
                        mv "$tmp/structure" "$1/structure"
                      SH
     end
