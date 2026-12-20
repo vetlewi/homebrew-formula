@@ -6,6 +6,16 @@ class Talys < Formula
   license "MIT"
   revision 2
 
+  bottle do
+    root_url "https://ghcr.io/v2/vetlewi/formula"
+    rebuild 1
+    manifest_sha256 "f1e9f0dfaaaf78f82d16ef90e3b88c697cfd7013d2a1a7f764001c90f5717aa9"
+    sha256               arm64_tahoe:   "24a81d58b32962941d9207b6b9b412b61e91cdbc94b4cc389e3c8e26d2317ad8"
+    sha256               arm64_sequoia: "4c475c86f6fe4ad1cab0e3a40e45a4a3932e9f031c86edb69b3f99d7bdc98af3"
+    sha256               arm64_linux:   "98220e2b6dcb9be1387b12c9b1109ccd2cdcf92f0df9d4e5550ddfd3cf9680a7"
+    sha256 cellar: :any, x86_64_linux:  "1298bf599f48f72749645d95c3f49af2eae62277f79ab1615a98a080288dc246"
+  end
+
   depends_on "cmake" => :build
   depends_on "gcc"
 
