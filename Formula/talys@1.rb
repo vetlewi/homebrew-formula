@@ -10,6 +10,13 @@ class TalysAT1 < Formula
   depends_on "gcc"
 
   def install
+    # TALYS looks for <prefix>/share/talys/structure, but the database lives in pkgshare
+    # (share/talys@1). Use the linked HOMEBREW_PREFIX path: the Cellar path exceeds
+    # the 60-character limit TALYS 1.96 places on it on Linux.
+    inreplace "source/machine.f.in" do |s|
+      s.gsub! "home='@CMAKE_INSTALL_PREFIX@/share/'", "home='#{HOMEBREW_PREFIX}/share/'"
+      s.gsub! "path=trim(home)//'talys/structure/'", "path=trim(home)//'talys@1/structure/'"
+    end
     system "cmake", "-S", ".", "-B", "talys_build", *std_cmake_args
     system "cmake", "--build", "talys_build"
     system "cmake", "--install", "talys_build"
