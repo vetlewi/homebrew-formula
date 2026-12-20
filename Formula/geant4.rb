@@ -1,8 +1,8 @@
 class Geant4 < Formula
   desc "Simulation toolkit for particle transport through matter"
   homepage "https://geant4.web.cern.ch"
-  url "https://gitlab.cern.ch/geant4/geant4/-/archive/v11.4.2/geant4-v11.4.2.tar.bz2"
-  sha256 "868b364fc5cabd10e3dc997c62991150d967e026c01bdbe25a9b7b01a1de99d6"
+  url "https://gitlab.cern.ch/geant4/geant4/-/archive/v11.5.0/geant4-v11.5.0.tar.bz2"
+  sha256 "dc2d0275bd569d23b6e13f734bad81916efdbb402ef400bbffa64baa0a6087fd"
 
   depends_on "cmake" => [:build, :test]
   depends_on "expat"
