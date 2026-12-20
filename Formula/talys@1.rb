@@ -6,6 +6,16 @@ class TalysAT1 < Formula
   license "GPL-1.0-or-later"
   revision 1
 
+  bottle do
+    root_url "https://ghcr.io/v2/vetlewi/formula"
+    rebuild 1
+    manifest_sha256 "2c9aa2e4fe7bd6cb3f518215f9d31acf85754a0d9420a3d591d5694761360ee5"
+    sha256               arm64_tahoe:   "782e34ff8647500b5c103cddd8e608369dd48bb6493c161a1fcd7d53b9c75836"
+    sha256               arm64_sequoia: "3d12c8bc73721e7bb1bd356d9b57bf3fd6597cfe22a73d08cdf2f26f92fbee83"
+    sha256               arm64_linux:   "34ba29dcbf71e584844d4e6f2d7e58c0c4a68da289d520d38fc781468a3052a5"
+    sha256 cellar: :any, x86_64_linux:  "0d967b1d209108f9b1079d2cc2c37318d9921a91c1974806892111e306dc666f"
+  end
+
   depends_on "cmake" => :build
   depends_on "gcc"
 
