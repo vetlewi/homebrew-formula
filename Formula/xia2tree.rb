@@ -6,9 +6,9 @@ class Xia2tree < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/vetlewi/formula"
-    manifest_sha256 "15095f7c9541c27185b8c28777d8a27d7e1448e2c1784583a68474d969d45ced"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "8f3e8c7cfbb609159787db22c300f42b629f34761c3f8ecbfe57d547b49a9ee3"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "462176116ef78f6328a73da590fd10e445ef83dbf348e59c6590a161cd817ca1"
+    manifest_sha256 "c34f983b0520a4e1bcdb097268729c46b2091397ef074da4be7ff4df48f4e43c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "cd371c4c4d92db15bab54329fb878e36f7466233a5772e2dfcf777b6f471d85d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "40e4508f2dd31e54f7814ea47611967af07cb0c55075262a2ff208bc846528c0"
   end
 
   depends_on "cmake" => [:build, :test]
