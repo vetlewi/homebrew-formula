@@ -4,6 +4,14 @@ class Geant4 < Formula
   url "https://gitlab.cern.ch/geant4/geant4/-/archive/v11.5.0/geant4-v11.5.0.tar.bz2"
   sha256 "dc2d0275bd569d23b6e13f734bad81916efdbb402ef400bbffa64baa0a6087fd"
 
+  bottle do
+    root_url "https://ghcr.io/v2/vetlewi/formula"
+    manifest_sha256 "b175f17a02a9ccce59d597dbe570413be5a1450143eb0f45260fc2c1ac7c6133"
+    sha256 arm64_sequoia: "29048ee489d7a732c131a1eef5a10de232ca6cd7f64de951b9773ae4a99bc259"
+    sha256 arm64_linux:   "bd8a64aab16cb7a0478191ed1eb94b8a5ef1b33db4a5ed52afefa55e0788d5ad"
+    sha256 x86_64_linux:  "b77aa4007804376a3fe8e978cc68b59328c26d4cf9faa5f137b8888588e77473"
+  end
+
   depends_on "cmake" => [:build, :test]
   depends_on "expat"
   depends_on "qtbase"
