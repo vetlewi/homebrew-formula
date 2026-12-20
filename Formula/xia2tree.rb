@@ -12,7 +12,6 @@ class Xia2tree < Formula
   end
 
   depends_on "cmake" => [:build, :test]
-  depends_on "root"
 
   def install
     mkdir "XIA2tree-build" do
