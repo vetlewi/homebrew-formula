@@ -12,6 +12,7 @@ class Xia2tree < Formula
   end
 
   depends_on "cmake" => [:build, :test]
+  depends_on "zstd" # NoROOTo writes the output files with zstd when it is available
 
   def install
     mkdir "XIA2tree-build" do
@@ -19,9 +20,6 @@ class Xia2tree < Formula
         ../
         -DHOMEBREW_ALLOW_FETCHCONTENT=ON
       ]
-      args.map! do |arg|
-        arg.gsub("-DCMAKE_BUILD_TYPE=Release", "-DCMAKE_BUILD_TYPE=RelWithDeb")
-      end
       system "cmake", *args
       system "cmake", "--build", ".", "-j"
       system "cmake", "--install", "."
