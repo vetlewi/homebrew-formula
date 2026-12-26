@@ -1,8 +1,8 @@
 class Xia2tree < Formula
   desc "Toolkit for analysis of raw data from XIA Pixie-16 DGFs"
   homepage "https://github.com/vetlewi/XIA2tree"
-  url "https://github.com/vetlewi/XIA2tree/archive/refs/tags/v1.8.1.tar.gz"
-  sha256 "861917ec59c7e72325adf6efabec09a68bbf80c67a2c7554d444629b0d8eab60"
+  url "https://github.com/vetlewi/XIA2tree/archive/refs/tags/v1.10.0.tar.gz"
+  sha256 "57481c3ffc58b9c711cf36582391fc64d77be08e4d6ebf1dc3292f5bcb14d17f"
 
   bottle do
     root_url "https://ghcr.io/v2/vetlewi/formula"
